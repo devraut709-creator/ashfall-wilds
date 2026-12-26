@@ -17,7 +17,7 @@ const sphere=()=>geo.sphere||=new THREE.SphereGeometry(1,12,9), cyl=()=>geo.cyl|
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};} const rand=rng(92211);
 mesh(new THREE.PlaneGeometry(420,420),M.ground,[0,-.25,0]).rotation.x=-Math.PI/2;
 // Lush rolling clearings with smooth stylized elevation.
-const terrain=new THREE.Mesh(new THREE.PlaneGeometry(250,250,120,120),M.grass); terrain.rotation.x=-Math.PI/2; terrain.position.y=-.11;terrain.receiveShadow=true;const pos=terrain.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getY(i),d=Math.hypot(x,z);const h=Math.sin(x*.038+1)*.85+Math.cos(z*.049)*.72+Math.sin((x+z)*.025)*1.2;pos.setZ(i,h+Math.max(0,(d-43)*.045));}pos.needsUpdate=true;terrain.geometry.computeVertexNormals();scene.add(terrain);
+const terrain=new THREE.Mesh(new THREE.PlaneGeometry(250,250,120,120),M.grass); terrain.rotation.x=-Math.PI/2; terrain.position.y=-.11;terrain.receiveShadow=true;const pos=terrain.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getY(i),d=Math.hypot(x,z);const h=.13+Math.sin(x*.038+1)*.04+Math.cos(z*.049)*.04+Math.sin((x+z)*.025)*.06;pos.setZ(i,h+Math.max(0,(d-43)*.012));}pos.needsUpdate=true;terrain.geometry.computeVertexNormals();scene.add(terrain);
 // Coastline at x=45, beach transition and a broad reflective inlet.
 mesh(new THREE.PlaneGeometry(38,130),M.sand,[42,-.04,8]).rotation.x=-Math.PI/2;
 const sea=mesh(new THREE.PlaneGeometry(230,180),M.water,[150,-.48,4]);sea.rotation.x=-Math.PI/2;
