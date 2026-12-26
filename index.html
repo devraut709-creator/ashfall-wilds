@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#101d23" />
+  <title>ASHFALL — Wilds of Aster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="title" class="screen">
+      <div class="title-backdrop"></div>
+      <div class="title-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A SURVIVAL STORY <span class="eyebrow-line"></span></div>
+        <h1>ASH<span>FALL</span></h1>
+        <p class="title-sub">WILDS OF ASTER</p>
+        <p class="title-desc">The sky broke open. The sea kept its secrets.<br>Out here, even the wild can become family.</p>
+        <button id="play" class="primary-btn" disabled><span>LOADING FIELD…</span><b>↗</b></button>
+        <div class="title-foot"><span>◆&nbsp; A PLAYABLE FIELD TEST</span><span>ASTER ARCHIPELAGO · 01</span></div>
+      </div>
+      <div class="title-mark">A</div>
+    </section>
+    <section id="game" class="screen hidden">
+      <canvas id="world"></canvas>
+      <div class="vignette"></div>
+      <header class="topbar"><div class="brand"><span class="brand-mark">A</span><div>ASHFALL<small>WILDS OF ASTER</small></div></div><div class="location"><span class="loc-dot"></span><div><small>WESTERN COAST</small><strong>THE OLD GROWTH</strong></div></div><button id="pause-open" class="icon-btn" aria-label="Pause">Ⅱ</button></header>
+      <div class="hud-top"><div class="status-card"><div class="portrait">K</div><div class="bars"><div class="bar-row"><span>VITALITY</span><div class="bar"><i id="health" class="health-fill"></i></div><b id="health-value">100</b></div><div class="bar-row"><span>STAMINA</span><div class="bar"><i id="stamina" class="stamina-fill"></i></div><b id="stamina-value">100</b></div></div></div><div class="time-card"><span class="sun-icon" id="sun-icon">◷</span><div><small>DAY <b id="day-count">01</b></small><strong id="day-time">MORNING</strong></div><div class="weather"><span>☼</span> FAIR</div></div></div>
+      <aside class="quest-card"><div class="quest-label"><span>FIELD NOTES</span><span class="quest-index">01 / 03</span></div><h3>FIRST LIGHT</h3><p id="objective">Get your bearings. Find a way to survive.</p><div class="quest-progress"><span id="objective-count">0 / 3</span><div><i id="objective-progress"></i></div></div><div class="quest-hint">WASD <span>MOVE</span> &nbsp; · &nbsp; E <span>INTERACT</span></div></aside>
+      <div class="center-notice hidden" id="notice"><span>✦</span><p></p></div>
+      <div class="interact-prompt hidden" id="prompt"><kbd>E</kbd><span></span></div>
+      <div class="bottom-left"><div class="companion-card"><div class="companion-avatar">M</div><div><small>TRAVELLING WITH</small><strong>MIRA</strong><span><i></i> Nearby</span></div><div class="companion-heart">♡</div></div><div class="creature-log" id="creature-log"></div></div>
+      <div class="bottom-center"><div class="quickbar"><div class="slot active"><kbd>1</kbd><span class="item-icon">⌁</span><small>FIELD KNIFE</small></div><div class="slot"><kbd>2</kbd><span class="item-icon">◈</span><small>CAPSULE</small><b id="capsule-count">3</b></div><div class="slot"><kbd>3</kbd><span class="item-icon">⌖</span><small>TORCH</small></div><div class="slot empty"><kbd>4</kbd><span class="item-icon">+</span><small>EMPTY</small></div><div class="slot empty"><kbd>5</kbd><span class="item-icon">+</span><small>EMPTY</small></div></div><div class="action-hint"><span>F</span> SWING <span>SPACE</span> JUMP <span>SHIFT</span> SPRINT</div></div>
+      <div class="bottom-right"><div class="resource-chip"><span>✣</span><b id="wood-count">0</b><small>WOOD</small></div><div class="resource-chip"><span>◇</span><b id="stone-count">0</b><small>STONE</small></div><button id="map-open" class="map-button"><div class="mini-map"><span class="map-water"></span><span class="map-land"></span><i class="map-pin"></i><i class="map-player"></i></div><div><small>WORLD MAP</small><strong>M</strong></div></button></div>
+      <div id="crosshair" class="crosshair">·</div>
+      <section id="pause" class="overlay hidden"><div class="pause-panel"><div class="eyebrow"><span class="eyebrow-line"></span> FIELD CAMP <span class="eyebrow-line"></span></div><h2>TAKE A<br><em>BREATH.</em></h2><p>The forest will wait.</p><button id="resume" class="primary-btn"><span>RETURN TO THE WILD</span><b>↗</b></button><button id="save" class="text-btn">SAVE YOUR JOURNEY <span id="save-state"></span></button><button id="menu" class="text-btn">BACK TO TITLE</button><div class="settings"><span>FIELD SETTINGS</span><label>SCENE QUALITY<select id="quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label><label>LOOK SENSITIVITY<input id="sensitivity" type="range" min="2" max="9" value="5"></label></div></div></section>
+      <section id="map-overlay" class="overlay hidden"><div class="map-panel"><button id="map-close" class="icon-btn">×</button><div class="eyebrow"><span class="eyebrow-line"></span> ASTER ARCHIPELAGO <span class="eyebrow-line"></span></div><h2>THE <em>KNOWN WORLD</em></h2><div class="map-art"><div class="map-ocean">ASTER SEA</div><div class="island island-main"><span class="biome forest-biome">THE OLD GROWTH</span><span class="biome desert-biome">EMBER REACH</span><span class="biome snow-biome">FROSTFALL</span><span class="biome swamp-biome">MIRELAND</span><i class="map-tree">✳</i><i class="map-lake">◌</i><i class="map-cave">⌂</i><i class="map-you">▲</i><i class="map-ruin">▧</i></div><div class="island island-small"><span>THE OUTER ISLES</span></div><div class="map-legend"><span><i class="legend-dot safe"></i> SAFE CAMP</span><span><i class="legend-dot landmark"></i> LANDMARK</span><span><i class="legend-dot unknown"></i> UNEXPLORED</span></div></div><p class="map-note">A hand-drawn field map. Most of Aster remains beyond the horizon.</p></div></section>
+      <div id="dialogue" class="dialogue hidden"><div class="dialogue-person"><div class="dialogue-avatar">M</div><div><small>TRAVEL COMPANION</small><strong>MIRA</strong></div></div><div class="dialogue-copy"><p id="dialogue-text"></p><button id="dialogue-next">CONTINUE <span>↗</span></button></div></div>
+      <div id="capture-panel" class="capture-panel hidden"><div>CREATURE BOND</div><strong id="capture-name">Wispup</strong><div class="capture-bar"><i></i></div><small>Hold still. Let it decide.</small></div>
+      <div class="controls-tip"><span>WASD</span> MOVE <i>·</i> <span>MOUSE</span> LOOK <i>·</i> <span>E</span> INTERACT <i>·</i> <span>F</span> ATTACK</div>
+    </section>
+  </main>
+  <script type="module" src="./game.js"></script>
+  <script>
+    addEventListener('error', () => {
+      const b = document.getElementById('play');
+      if (b) { b.disabled = false; b.querySelector('span').textContent = 'RELOAD OR CHECK CONNECTION'; }
+    });
+    addEventListener('unhandledrejection', () => {
+      const b = document.getElementById('play');
+      if (b) { b.disabled = false; b.querySelector('span').textContent = 'RELOAD OR CHECK CONNECTION'; }
+    });
+  </script>
+</body></html>
