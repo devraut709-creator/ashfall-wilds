@@ -1,12 +1,18 @@
 # ASHFALL: Wilds of Aster
 
-A browser playable vertical slice of an original stylized creature-survival game. This is a field test, not the full production scope from the brief.
+A browser-playable vertical slice of an original stylized creature-survival game. This is a field test, not the full production scope from the brief.
 
-## Run
+## Play online
 
-Serve this directory over HTTP (ES modules do not work reliably from `file://`), then open the local address in a WebGL-capable desktop browser. For example, with Python installed, run `python -m http.server 8000` from this directory and open `http://localhost:8000`.
+https://devraut709-creator.github.io/ashfall-wilds/
 
-Three.js is loaded from jsDelivr and the title art and fonts are loaded from Unsplash and Google Fonts. Those services must be reachable. No third-party model assets are included; the world and characters are generated from original shared primitives in `game.js`.
+GitHub Pages deployment completed successfully. Verified in Chrome: the title screen loads, **Play** enters the game, and **E** opens Mira's dialogue. Three.js loads from jsDelivr; title art and fonts load from Unsplash and Google Fonts, so those services must be reachable.
+
+## Run locally
+
+Serve this directory over HTTP (ES modules do not work reliably from [4mfile://[0m), then open the local address in a WebGL-capable desktop browser. For example, run [4mpython -m http.server 8000[0m from this directory and open [4mhttp://localhost:8000[0m.
+
+No third-party model assets are included; the world and characters are generated from original shared primitives in [4mgame.js[0m.
 
 ## Controls
 
@@ -25,8 +31,8 @@ Three.js is loaded from jsDelivr and the title art and fonts are loaded from Uns
 
 ## Pending
 
-The other biomes, parachute cinematic, polished rigged character and creature animations, proper navigation, swimming, inventory/crafting/building, full survival stats, work scheduling, breeding, bosses, world streaming, and the planned larger roster are not implemented. Current character and creature meshes are stylized procedural shapes, not production-ready rigged assets. Graphics quality currently changes resolution and shadow map size only.
+The other biomes, parachute cinematic, polished rigged character and creature animations, proper navigation, swimming, inventory/crafting/building, full survival stats, work scheduling, breeding, bosses, world streaming, and the planned larger roster are not implemented. Current character and creature meshes are stylized procedural shapes, not production-ready rigged assets. Graphics quality currently changes resolution and shadow map size only; performance has not been profiled.
 
 ## Architecture and deployment
 
-One Three.js WebGL renderer; `index.html` contains the screens, `style.css` the presentation, and `game.js` the world, actors, input, interactions, lighting, and save logic. The workspace started empty and contained no Cloudflare project configuration or Wrangler CLI. The game has not been built, browser-tested, profiled, or deployed in this environment, so there is no verified Cloudflare URL or FPS measurement to report. Before deployment, bundle Three.js locally, verify browser behavior and controls, and connect the project to the intended Cloudflare Pages account.
+One Three.js WebGL renderer; [4mindex.html[0m contains the screens, [4mstyle.css[0m the presentation, and [4mgame.js[0m the world, actors, input, interactions, lighting, and save logic. The public repository is deployed from the [4mmain[0m branch with GitHub Pages.
